@@ -1,0 +1,37 @@
+{
+  "title": "支付请求与超时重试",
+  "page": {"name":"支付请求与超时重试","width":1194,"height":892},
+  "defaults": {
+    "fill": "#F1F5F9",
+    "stroke": "#526579",
+    "fontColor": "#172B40",
+    "fontSize": 16,
+    "edgeStyle": "edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;"
+  },
+  "nodes": [
+    {"id":"request","label":"收到支付请求","shape":"rounded","x":466,"y":32,"w":196,"h":64,"fill":"#EAF2FF","stroke":"#1E4EA8","fontColor":"#15356C"},
+    {"id":"validate","label":"校验订单状态\n及支付幂等键","shape":"rect","x":453,"y":134,"w":222,"h":76},
+    {"id":"existing","label":"已有支付结果？","shape":"diamond","x":459,"y":249,"w":210,"h":104},
+    {"id":"charge","label":"用同一幂等键\n向渠道提交扣款","shape":"rect","x":453,"y":393,"w":222,"h":76,"fill":"#EAF2FF","stroke":"#1E4EA8","fontColor":"#15356C"},
+    {"id":"outcome","label":"渠道结果？","shape":"diamond","x":461,"y":513,"w":206,"h":106},
+    {"id":"record","label":"记录支付结果\n并更新订单状态","shape":"rect","x":453,"y":662,"w":222,"h":76,"fill":"#E6F4EE","stroke":"#237253","fontColor":"#164533"},
+    {"id":"reply","label":"返回支付状态","shape":"rounded","x":466,"y":784,"w":196,"h":64,"fill":"#EAF2FF","stroke":"#1E4EA8","fontColor":"#15356C"},
+    {"id":"reuse","label":"复用已保存结果","shape":"rect","x":926,"y":265,"w":208,"h":72},
+    {"id":"retry","label":"还可重试？","shape":"diamond","x":80,"y":513,"w":196,"h":106,"fill":"#FFF3E0","stroke":"#975213","fontColor":"#5C300B"},
+    {"id":"review","label":"标记处理中\n交由对账任务确认","shape":"rect","x":60,"y":662,"w":236,"h":76,"fill":"#FFF3E0","stroke":"#975213","fontColor":"#5C300B"}
+  ],
+  "edges": [
+    {"id":"request-validate","from":"request","to":"validate","styleExtra":"exitX=0.5;exitY=1;entryX=0.5;entryY=0;"},
+    {"id":"validate-existing","from":"validate","to":"existing","styleExtra":"exitX=0.5;exitY=1;entryX=0.5;entryY=0;"},
+    {"id":"existing-charge","from":"existing","to":"charge","label":"否","styleExtra":"exitX=0.5;exitY=1;entryX=0.5;entryY=0;"},
+    {"id":"charge-outcome","from":"charge","to":"outcome","styleExtra":"exitX=0.5;exitY=1;entryX=0.5;entryY=0;"},
+    {"id":"outcome-record","from":"outcome","to":"record","label":"结果明确","styleExtra":"exitX=0.5;exitY=1;entryX=0.5;entryY=0;"},
+    {"id":"record-reply","from":"record","to":"reply","styleExtra":"exitX=0.5;exitY=1;entryX=0.5;entryY=0;"},
+    {"id":"existing-reuse","from":"existing","to":"reuse","label":"是","stroke":"#526579","styleExtra":"exitX=1;exitY=0.5;entryX=0;entryY=0.5;"},
+    {"id":"reuse-reply","from":"reuse","to":"reply","stroke":"#526579","styleExtra":"exitX=0.5;exitY=1;entryX=1;entryY=0.5;"},
+    {"id":"outcome-retry","from":"outcome","to":"retry","label":"超时或未知","stroke":"#975213","styleExtra":"exitX=0;exitY=0.5;entryX=1;entryY=0.5;"},
+    {"id":"retry-charge","from":"retry","to":"charge","label":"是 · 退避后重试","dashed":true,"stroke":"#975213","styleExtra":"exitX=0.5;exitY=0;entryX=0;entryY=0.5;"},
+    {"id":"retry-review","from":"retry","to":"review","label":"否","stroke":"#975213","styleExtra":"exitX=0.5;exitY=1;entryX=0.5;entryY=0;"},
+    {"id":"review-reply","from":"review","to":"reply","stroke":"#975213","styleExtra":"exitX=0.5;exitY=1;entryX=0;entryY=0.5;"}
+  ]
+}

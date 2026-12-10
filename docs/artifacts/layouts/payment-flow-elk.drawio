@@ -1,0 +1,140 @@
+<mxfile host="Electron">
+  <diagram id="page-1" name="支付请求与超时重试">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="request" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FF;strokeColor=#1E4EA8;fontColor=#15356C;fontSize=16;" value="收到支付请求" vertex="1">
+          <mxGeometry height="68" width="150" x="12" y="155.83" as="geometry" />
+        </mxCell>
+        <mxCell id="validate" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#526579;fontColor=#172B40;fontSize=16;" value="校验订单状态&lt;br&gt;及支付幂等键" vertex="1">
+          <mxGeometry height="68" width="204" x="192" y="155.83" as="geometry" />
+        </mxCell>
+        <mxCell id="existing" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#526579;fontColor=#172B40;fontSize=16;" value="已有支付结果？" vertex="1">
+          <mxGeometry height="112" width="170" x="426" y="133.83" as="geometry" />
+        </mxCell>
+        <mxCell id="charge" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FF;strokeColor=#1E4EA8;fontColor=#15356C;fontSize=16;" value="用同一幂等键&lt;br&gt;向渠道提交扣款" vertex="1">
+          <mxGeometry height="68" width="220" x="677" y="174.5" as="geometry" />
+        </mxCell>
+        <mxCell id="outcome" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#526579;fontColor=#172B40;fontSize=16;" value="渠道结果？" vertex="1">
+          <mxGeometry height="112" width="168" x="929" y="163.83" as="geometry" />
+        </mxCell>
+        <mxCell id="record" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E6F4EE;strokeColor=#237253;fontColor=#164533;fontSize=16;" value="记录支付结果&lt;br&gt;并更新订单状态" vertex="1">
+          <mxGeometry height="68" width="220" x="1437" y="204.5" as="geometry" />
+        </mxCell>
+        <mxCell id="reply" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FF;strokeColor=#1E4EA8;fontColor=#15356C;fontSize=16;" value="返回支付状态" vertex="1">
+          <mxGeometry height="68" width="150" x="1939" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="reuse" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#526579;fontColor=#172B40;fontSize=16;" value="复用已保存结果" vertex="1">
+          <mxGeometry height="60" width="175" x="1232" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="retry" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#975213;fontColor=#5C300B;fontSize=16;" value="还可重试？" vertex="1">
+          <mxGeometry height="112" width="168" x="1234.33" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="review" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#975213;fontColor=#5C300B;fontSize=16;" value="标记处理中&lt;br&gt;交由对账任务确认" vertex="1">
+          <mxGeometry height="68" width="220" x="1687" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="request-validate" edge="1" parent="1" source="request" style="rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;exitX=1;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;" target="validate">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="177" y="189.83" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="validate-existing" edge="1" parent="1" source="validate" style="rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;exitX=1;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;" target="existing">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="411" y="189.83" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="existing-charge" edge="1" parent="1" source="existing" style="rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;noEdgeStyle=1;orthogonal=1;exitX=0.8333;exitY=0.6667;entryX=0;entryY=0.5;" target="charge" value="否">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1" as="offset" />
+            <Array as="points">
+              <mxPoint x="596" y="208.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="charge-outcome" edge="1" parent="1" source="charge" style="rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;exitX=1;exitY=0.6666;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;" target="outcome">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="913" y="219.83" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="outcome-record" edge="1" parent="1" source="outcome" style="rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;noEdgeStyle=1;orthogonal=1;exitX=0.8333;exitY=0.6667;entryX=0;entryY=0.5;" target="record" value="结果明确">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-102.5" as="offset" />
+            <Array as="points">
+              <mxPoint x="1319.5" y="238.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="record-reply" edge="1" parent="1" source="record" style="rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;exitX=1;exitY=0.5;entryX=0;entryY=0.75;edgeStyle=orthogonalEdgeStyle;" target="reply">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1797" y="238.5" />
+              <mxPoint x="1923" y="238.5" />
+              <mxPoint x="1923" y="175" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="existing-reuse" edge="1" parent="1" source="existing" style="rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;strokeColor=#526579;noEdgeStyle=1;orthogonal=1;exitX=0.8334;exitY=0.3334;entryX=0;entryY=0.5;" target="reuse" value="是">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-62.41" as="offset" />
+            <Array as="points">
+              <mxPoint x="612" y="171.17" />
+              <mxPoint x="612" y="42" />
+              <mxPoint x="1164.5" y="42" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="reuse-reply" edge="1" parent="1" source="reuse" style="rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;strokeColor=#526579;exitX=1;exitY=0.5;entryX=0;entryY=0.25;edgeStyle=orthogonalEdgeStyle;" target="reply">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1547" y="42" />
+              <mxPoint x="1923" y="42" />
+              <mxPoint x="1923" y="141" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="outcome-retry" edge="1" parent="1" source="outcome" style="rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;strokeColor=#975213;noEdgeStyle=1;orthogonal=1;exitX=0.8334;exitY=0.3334;entryX=0.1667;entryY=0.6667;" target="retry" value="超时或未知">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="11.09" as="offset" />
+            <Array as="points">
+              <mxPoint x="1113" y="201.17" />
+              <mxPoint x="1113" y="176.67" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="retry-charge" edge="1" parent="1" source="retry" style="rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;dashed=1;strokeColor=#975213;noEdgeStyle=1;orthogonal=1;exitX=0.1667;exitY=0.3333;entryX=1;entryY=0.3334;" target="charge" value="是 · 退避后重试">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-23.74" as="offset" />
+            <Array as="points">
+              <mxPoint x="1216" y="139.33" />
+              <mxPoint x="1216" y="117.33" />
+              <mxPoint x="913" y="117.33" />
+              <mxPoint x="913" y="197.17" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="retry-review" edge="1" parent="1" source="retry" style="rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;strokeColor=#975213;exitX=1;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;" target="review" value="否">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2.34" as="offset" />
+            <Array as="points">
+              <mxPoint x="1544.67" y="158" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="review-reply" edge="1" parent="1" source="review" style="rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;strokeColor=#975213;exitX=1;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;" target="reply">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1923" y="158" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

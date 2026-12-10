@@ -1,0 +1,143 @@
+<mxfile host="Electron">
+  <diagram id="page-1" name="支付系统与外部依赖">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="zone-entry" connectable="0" parent="1" style="swimlane;horizontal=1;startSize=38;html=1;container=1;collapsible=0;fontStyle=1;fontSize=16;fontColor=#172B40;swimlaneFillColor=#FFFFFF;fillColor=#F8FAFC;strokeColor=#98A5B3;" value="接入层" vertex="1">
+          <mxGeometry height="128" width="469" x="12" y="101" as="geometry" />
+        </mxCell>
+        <mxCell id="client" parent="zone-entry" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F1F9;strokeColor=#665583;fontColor=#33264C;fontSize=16;" value="网站 / 移动端" vertex="1">
+          <mxGeometry height="62" width="154" x="10" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway" parent="zone-entry" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FF;strokeColor=#1E4EA8;fontColor=#15356C;fontSize=16;" value="API 网关&lt;br&gt;身份校验与分发" vertex="1">
+          <mxGeometry height="70" width="186" x="273" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="client-gateway" edge="1" parent="zone-entry" source="client" style="rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;exitX=1;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;" target="gateway" value="HTTPS">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="218.5" y="83" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zone-services" connectable="0" parent="1" style="swimlane;horizontal=1;startSize=38;html=1;container=1;collapsible=0;fontStyle=1;fontSize=16;fontColor=#172B40;swimlaneFillColor=#FFFFFF;fillColor=#F8FAFC;strokeColor=#98A5B3;" value="交易服务" vertex="1">
+          <mxGeometry height="216.83" width="890" x="613" y="38.5" as="geometry" />
+        </mxCell>
+        <mxCell id="order" parent="zone-services" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#526579;fontColor=#172B40;fontSize=16;" value="订单服务" vertex="1">
+          <mxGeometry height="62" width="170" x="43" y="144.83" as="geometry" />
+        </mxCell>
+        <mxCell id="pay" parent="zone-services" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FF;strokeColor=#1E4EA8;fontColor=#15356C;fontSize=16;" value="支付服务&lt;br&gt;幂等校验与扣款" vertex="1">
+          <mxGeometry height="70" width="188" x="392" y="65.5" as="geometry" />
+        </mxCell>
+        <mxCell id="risk" parent="zone-services" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#526579;fontColor=#172B40;fontSize=16;" value="风控引擎" vertex="1">
+          <mxGeometry height="70" width="170" x="710" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="callback" parent="zone-services" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#526579;fontColor=#172B40;fontSize=16;" value="支付回调接收器&lt;br&gt;验签与事件去重" vertex="1">
+          <mxGeometry height="70" width="236" x="10" y="53.83" as="geometry" />
+        </mxCell>
+        <mxCell id="pay-risk" edge="1" parent="zone-services" source="pay" style="rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;strokeColor=#526579;exitX=1;exitY=0.25;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;" target="risk" value="风控校验">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="6" as="offset" />
+            <Array as="points">
+              <mxPoint x="645" y="83" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="callback-pay" edge="1" parent="zone-services" source="callback" style="rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;strokeColor=#526579;exitX=1;exitY=0.5;entryX=0;entryY=0.3333;edgeStyle=orthogonalEdgeStyle;" target="pay" value="同步支付状态">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-1" as="offset" />
+            <Array as="points">
+              <mxPoint x="319" y="88.83" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zone-deps" connectable="0" parent="1" style="swimlane;horizontal=1;startSize=38;html=1;container=1;collapsible=0;fontStyle=1;fontSize=16;fontColor=#172B40;swimlaneFillColor=#FFFFFF;fillColor=#F8FAFC;strokeColor=#98A5B3;" value="存储与外部渠道" vertex="1">
+          <mxGeometry height="332" width="197" x="1671" y="38.5" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="zone-deps" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#E6F4EE;strokeColor=#237253;fontColor=#164533;fontSize=16;" value="MySQL&lt;br&gt;订单及支付状态" vertex="1">
+          <mxGeometry height="74" width="177" x="10" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="channel" parent="zone-deps" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F1F9;strokeColor=#665583;fontColor=#33264C;fontSize=16;" value="外部支付渠道" vertex="1">
+          <mxGeometry height="70" width="170" x="13.5" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="mq" parent="zone-deps" style="shape=internalStorage;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#E6F4EE;strokeColor=#237253;fontColor=#164533;fontSize=16;" value="Kafka&lt;br&gt;支付结果事件流" vertex="1">
+          <mxGeometry height="70" width="170" x="10" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway-order" edge="1" parent="1" source="gateway" style="rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;strokeColor=#526579;exitX=1;exitY=0.6667;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;" target="order" value="下单">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-7.17" as="offset" />
+            <Array as="points">
+              <mxPoint x="486" y="195.67" />
+              <mxPoint x="502" y="195.67" />
+              <mxPoint x="502" y="215.33" />
+              <mxPoint x="592" y="215.33" />
+              <mxPoint x="592" y="214.33" />
+              <mxPoint x="608" y="214.33" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gateway-pay" edge="1" parent="1" source="gateway" style="rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;exitX=1;exitY=0.3333;entryX=0;entryY=0.6667;edgeStyle=orthogonalEdgeStyle;" target="pay" value="发起支付">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-201.83" as="offset" />
+            <Array as="points">
+              <mxPoint x="486" y="172.33" />
+              <mxPoint x="989" y="172.33" />
+              <mxPoint x="989" y="150.67" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="order-db" edge="1" parent="1" source="order" style="rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;strokeColor=#526579;exitX=1;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;" target="db" value="写入订单">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="283.91" y="50.17" as="offset" />
+            <Array as="points">
+              <mxPoint x="1508" y="214.33" />
+              <mxPoint x="1524" y="214.33" />
+              <mxPoint x="1524" y="264.5" />
+              <mxPoint x="1650" y="264.5" />
+              <mxPoint x="1650" y="323.5" />
+              <mxPoint x="1666" y="323.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pay-channel" edge="1" parent="1" source="pay" style="rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;exitX=1;exitY=0.75;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;" target="channel" value="提交扣款">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="141.75" y="44" as="offset" />
+            <Array as="points">
+              <mxPoint x="1209" y="156.5" />
+              <mxPoint x="1209" y="177.5" />
+              <mxPoint x="1534" y="177.5" />
+              <mxPoint x="1534" y="221.5" />
+              <mxPoint x="1666" y="221.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="channel-callback" edge="1" parent="1" source="channel" style="rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;dashed=1;strokeColor=#665583;exitX=1;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;" target="callback" value="异步通知">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="302.66" as="offset" />
+            <Array as="points">
+              <mxPoint x="1873" y="221.5" />
+              <mxPoint x="1889" y="221.5" />
+              <mxPoint x="1889" y="28.5" />
+              <mxPoint x="592" y="28.5" />
+              <mxPoint x="592" y="127.33" />
+              <mxPoint x="608" y="127.33" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pay-mq" edge="1" parent="1" source="pay" style="rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;dashed=1;strokeColor=#237253;exitX=1;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;" target="mq" value="发布支付事件">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="146.25" as="offset" />
+            <Array as="points">
+              <mxPoint x="1219" y="139" />
+              <mxPoint x="1219" y="166.5" />
+              <mxPoint x="1650" y="166.5" />
+              <mxPoint x="1650" y="121.5" />
+              <mxPoint x="1666" y="121.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

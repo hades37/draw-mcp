@@ -1,0 +1,38 @@
+{
+  "title": "支付系统与外部依赖",
+  "page": { "name": "支付系统与外部依赖", "width": 1010, "height": 716 },
+  "defaults": {
+    "fill": "#F1F5F9",
+    "stroke": "#526579",
+    "fontColor": "#172B40",
+    "fontSize": 16,
+    "edgeStyle": "edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;"
+  },
+  "groups": [
+    { "id": "zone-entry", "label": "接入层", "x": 24, "y": 24, "w": 962, "h": 136, "fill": "#F8FAFC", "stroke": "#98A5B3", "style": "swimlane;horizontal=1;startSize=38;html=1;container=1;collapsible=0;fontStyle=1;fontSize=16;fontColor=#172B40;swimlaneFillColor=#FFFFFF;align=left;spacingLeft=18;" },
+    { "id": "zone-services", "label": "交易服务", "x": 24, "y": 218, "w": 962, "h": 268, "fill": "#F8FAFC", "stroke": "#98A5B3", "style": "swimlane;horizontal=1;startSize=34;html=1;container=1;collapsible=0;fontStyle=1;fontSize=16;fontColor=#172B40;swimlaneFillColor=#FFFFFF;align=left;spacingLeft=18;" },
+    { "id": "zone-deps", "label": "存储与外部渠道", "x": 24, "y": 530, "w": 962, "h": 162, "fill": "#F8FAFC", "stroke": "#98A5B3", "style": "swimlane;horizontal=1;startSize=38;html=1;container=1;collapsible=0;fontStyle=1;fontSize=16;fontColor=#172B40;swimlaneFillColor=#FFFFFF;align=left;spacingLeft=18;" }
+  ],
+  "nodes": [
+    { "id": "client", "label": "网站 / 移动端", "shape": "rounded", "group": "zone-entry", "x": 112, "y": 79, "w": 166, "h": 64, "fill": "#F4F1F9", "stroke": "#665583", "fontColor": "#33264C" },
+    { "id": "gateway", "label": "API 网关\n身份校验与分发", "shape": "rounded", "group": "zone-entry", "x": 415, "y": 79, "w": 180, "h": 64, "fill": "#EAF2FF", "stroke": "#1E4EA8", "fontColor": "#15356C" },
+    { "id": "order", "label": "订单服务", "shape": "rect", "group": "zone-services", "x": 110, "y": 264, "w": 170, "h": 70 },
+    { "id": "pay", "label": "支付服务\n幂等校验与扣款", "shape": "rect", "group": "zone-services", "x": 420, "y": 264, "w": 170, "h": 70, "fill": "#EAF2FF", "stroke": "#1E4EA8", "fontColor": "#15356C" },
+    { "id": "risk", "label": "风控引擎", "shape": "rect", "group": "zone-services", "x": 745, "y": 264, "w": 180, "h": 70 },
+    { "id": "callback", "label": "支付回调接收器\n验签与事件去重", "shape": "rect", "group": "zone-services", "x": 745, "y": 382, "w": 180, "h": 70 },
+    { "id": "db", "label": "MySQL\n订单及支付状态", "shape": "database", "group": "zone-deps", "x": 110, "y": 592, "w": 170, "h": 74, "fill": "#E6F4EE", "stroke": "#237253", "fontColor": "#164533" },
+    { "id": "channel", "label": "外部支付渠道", "shape": "rounded", "group": "zone-deps", "x": 745, "y": 592, "w": 180, "h": 74, "fill": "#F4F1F9", "stroke": "#665583", "fontColor": "#33264C" },
+    { "id": "mq", "label": "Kafka\n支付结果事件流", "shape": "queue", "group": "zone-deps", "x": 420, "y": 592, "w": 170, "h": 74, "fill": "#E6F4EE", "stroke": "#237253", "fontColor": "#164533" }
+  ],
+  "edges": [
+    { "id": "client-gateway", "from": "client", "to": "gateway", "label": "HTTPS", "styleExtra": "exitX=1;exitY=0.5;entryX=0;entryY=0.5;" },
+    { "id": "gateway-order", "from": "gateway", "to": "order", "label": "下单", "stroke": "#526579", "styleExtra": "exitX=0.18;exitY=1;entryX=0.5;entryY=0;" },
+    { "id": "gateway-pay", "from": "gateway", "to": "pay", "label": "发起支付", "styleExtra": "exitX=0.5;exitY=1;entryX=0.5;entryY=0;" },
+    { "id": "order-db", "from": "order", "to": "db", "label": "写入订单", "stroke": "#526579", "styleExtra": "exitX=0.5;exitY=1;entryX=0.5;entryY=0;" },
+    { "id": "pay-risk", "from": "pay", "to": "risk", "label": "风控校验", "stroke": "#526579", "styleExtra": "exitX=1;exitY=0.35;entryX=0;entryY=0.35;" },
+    { "id": "pay-channel", "from": "pay", "to": "channel", "label": "提交扣款", "styleExtra": "exitX=0.78;exitY=1;entryX=0.24;entryY=0;" },
+    { "id": "channel-callback", "from": "channel", "to": "callback", "label": "异步通知", "dashed": true, "stroke": "#665583", "styleExtra": "exitX=0.77;exitY=0;entryX=0.77;entryY=1;" },
+    { "id": "callback-pay", "from": "callback", "to": "pay", "label": "同步支付状态", "stroke": "#526579", "styleExtra": "exitX=0;exitY=0.5;entryX=1;entryY=0.75;" },
+    { "id": "pay-mq", "from": "pay", "to": "mq", "label": "发布支付事件", "dashed": true, "stroke": "#237253", "styleExtra": "exitX=0.24;exitY=1;entryX=0.24;entryY=0;" }
+  ]
+}

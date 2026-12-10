@@ -1,0 +1,11 @@
+{
+  "title": "周会行动项",
+  "page": { "name": "Checklist", "width": 900, "height": 400 },
+  "layout": { "mode": "grid", "columns": 3, "gapX": 60, "gapY": 50, "margin": 40 },
+  "nodes": [
+    { "id": "a", "label": "修复登录超时", "shape": "rounded", "fill": "#f8cecc", "stroke": "#b85450" },
+    { "id": "b", "label": "灰度风控规则", "shape": "rounded", "fill": "#fff2cc", "stroke": "#d6b656" },
+    { "id": "c", "label": "补齐监控告警", "shape": "rounded", "fill": "#d5e8d4", "stroke": "#82b366" }
+  ],
+  "edges": []
+}

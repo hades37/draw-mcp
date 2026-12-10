@@ -1,0 +1,7 @@
+/out/
+/node_modules/
+/.codex/
+.env
+.env.*
+!.env.example
+*.log

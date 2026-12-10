@@ -1,0 +1,426 @@
+{
+  "layout": {
+    "elk": [
+      {
+        "layout": "elkLayered",
+        "config": {
+          "elk.direction": "RIGHT"
+        }
+      }
+    ],
+    "libavoid": [
+      {
+        "layout": "orthogonalEdge",
+        "config": {
+          "shapeBufferDistance": 16,
+          "idealNudgingDistance": 14
+        }
+      }
+    ]
+  },
+  "diagrams": {
+    "payment-flow": {
+      "vertices": 10,
+      "edges": 12,
+      "results": {
+        "baseline": {
+          "movedVertices": [],
+          "movedBy": {},
+          "resizedVertices": [],
+          "edgesWithWaypoints": [],
+          "geometryChanged": [],
+          "routingStyleChanged": [],
+          "numberOfWaypoints": 0,
+          "width": 1976,
+          "height": 622,
+          "pngBytes": 138620,
+          "pngSha256": "56c15b8954729c5363f3d0594519e2b95a7e8957a53643f697cec787a2be80f1"
+        },
+        "elk": {
+          "movedVertices": [
+            "request",
+            "validate",
+            "existing",
+            "charge",
+            "outcome",
+            "record",
+            "reply",
+            "reuse",
+            "retry",
+            "review"
+          ],
+          "movedBy": {
+            "request": [
+              -44,
+              -64.16999999999999
+            ],
+            "validate": [
+              -73,
+              -64.16999999999999
+            ],
+            "existing": [
+              -62,
+              -64.16999999999999
+            ],
+            "charge": [
+              -48,
+              -45.5
+            ],
+            "outcome": [
+              -34,
+              -34.16999999999999
+            ],
+            "record": [
+              232,
+              -15.5
+            ],
+            "reply": [
+              504,
+              -96
+            ],
+            "reuse": [
+              27,
+              -44
+            ],
+            "retry": [
+              271.3299999999999,
+              -288
+            ],
+            "review": [
+              482,
+              -288
+            ]
+          },
+          "resizedVertices": [
+            "validate",
+            "charge",
+            "record",
+            "review"
+          ],
+          "edgesWithWaypoints": [
+            "request-validate",
+            "validate-existing",
+            "existing-charge",
+            "charge-outcome",
+            "outcome-record",
+            "record-reply",
+            "existing-reuse",
+            "reuse-reply",
+            "outcome-retry",
+            "retry-charge",
+            "retry-review",
+            "review-reply"
+          ],
+          "geometryChanged": [
+            "request-validate",
+            "validate-existing",
+            "existing-charge",
+            "charge-outcome",
+            "outcome-record",
+            "record-reply",
+            "existing-reuse",
+            "reuse-reply",
+            "outcome-retry",
+            "retry-charge",
+            "retry-review",
+            "review-reply"
+          ],
+          "routingStyleChanged": [
+            "request-validate",
+            "validate-existing",
+            "existing-charge",
+            "charge-outcome",
+            "outcome-record",
+            "record-reply",
+            "existing-reuse",
+            "reuse-reply",
+            "outcome-retry",
+            "retry-charge",
+            "retry-review",
+            "review-reply"
+          ],
+          "numberOfWaypoints": 22,
+          "width": 2661,
+          "height": 395,
+          "pngBytes": 140496,
+          "pngSha256": "78df75e402c37225022b761ff909c7363d6588ec52a19e665421ea61eb780c4b"
+        },
+        "libavoid": {
+          "movedVertices": [],
+          "movedBy": {},
+          "resizedVertices": [],
+          "edgesWithWaypoints": [
+            "existing-reuse",
+            "reuse-reply",
+            "retry-charge",
+            "review-reply"
+          ],
+          "geometryChanged": [
+            "existing-reuse",
+            "reuse-reply",
+            "retry-charge",
+            "review-reply"
+          ],
+          "routingStyleChanged": [
+            "request-validate",
+            "validate-existing",
+            "existing-charge",
+            "charge-outcome",
+            "outcome-record",
+            "record-reply",
+            "existing-reuse",
+            "reuse-reply",
+            "outcome-retry",
+            "retry-charge",
+            "retry-review",
+            "review-reply"
+          ],
+          "numberOfWaypoints": 4,
+          "width": 1976,
+          "height": 622,
+          "pngBytes": 138620,
+          "pngSha256": "56c15b8954729c5363f3d0594519e2b95a7e8957a53643f697cec787a2be80f1"
+        }
+      }
+    },
+    "payment-architecture": {
+      "vertices": 12,
+      "edges": 9,
+      "results": {
+        "baseline": {
+          "movedVertices": [],
+          "movedBy": {},
+          "resizedVertices": [],
+          "edgesWithWaypoints": [],
+          "geometryChanged": [],
+          "routingStyleChanged": [],
+          "numberOfWaypoints": 0,
+          "width": 1615,
+          "height": 650,
+          "pngBytes": 155080,
+          "pngSha256": "5b89df6678a8ef3179574b4a7a860b6fa94e9c1c6081adf65f7aaaf4b26a234b",
+          "renderedCrossings": [
+            {
+              "edge": "pay-channel",
+              "obstacle": "risk",
+              "path": "M 520 220.5 L 1009.76 220.5",
+              "rectangle": {
+                "x": 670,
+                "y": 196,
+                "width": 170,
+                "height": 70
+              },
+              "intersects": true
+            },
+            {
+              "edge": "pay-mq",
+              "obstacle": "callback",
+              "path": "M 404.4 266 L 404.4 377 L 1009.76 377",
+              "rectangle": {
+                "x": 670,
+                "y": 342,
+                "width": 170,
+                "height": 70
+              },
+              "intersects": true
+            }
+          ]
+        },
+        "elk": {
+          "movedVertices": [
+            "zone-entry",
+            "client",
+            "gateway",
+            "zone-services",
+            "order",
+            "pay",
+            "risk",
+            "callback",
+            "zone-deps",
+            "db",
+            "channel",
+            "mq"
+          ],
+          "movedBy": {
+            "zone-entry": [
+              -38,
+              39
+            ],
+            "client": [
+              -66,
+              15
+            ],
+            "gateway": [
+              197,
+              -109
+            ],
+            "zone-services": [
+              268,
+              -23.5
+            ],
+            "order": [
+              256,
+              45.33000000000001
+            ],
+            "pay": [
+              605,
+              -154
+            ],
+            "risk": [
+              603,
+              -171.5
+            ],
+            "callback": [
+              -97,
+              -311.67
+            ],
+            "zone-deps": [
+              651,
+              -23.5
+            ],
+            "db": [
+              611,
+              154.5
+            ],
+            "channel": [
+              614.5,
+              -71.5
+            ],
+            "mq": [
+              611,
+              -317.5
+            ]
+          },
+          "resizedVertices": [
+            "zone-entry",
+            "gateway",
+            "zone-services",
+            "pay",
+            "callback",
+            "zone-deps",
+            "db"
+          ],
+          "edgesWithWaypoints": [
+            "client-gateway",
+            "pay-risk",
+            "callback-pay",
+            "gateway-order",
+            "gateway-pay",
+            "order-db",
+            "pay-channel",
+            "channel-callback",
+            "pay-mq"
+          ],
+          "geometryChanged": [
+            "client-gateway",
+            "pay-risk",
+            "callback-pay",
+            "gateway-order",
+            "gateway-pay",
+            "order-db",
+            "pay-channel",
+            "channel-callback",
+            "pay-mq"
+          ],
+          "routingStyleChanged": [
+            "client-gateway",
+            "pay-risk",
+            "callback-pay",
+            "gateway-order",
+            "gateway-pay",
+            "pay-channel",
+            "channel-callback",
+            "pay-mq"
+          ],
+          "numberOfWaypoints": 34,
+          "width": 2422,
+          "height": 502,
+          "pngBytes": 164566,
+          "pngSha256": "ba66acd5ab54763fb2b835f19a53b3fcc8d7d528dda6290b41a1815e5cc26dfb"
+        },
+        "libavoid": {
+          "movedVertices": [],
+          "movedBy": {},
+          "resizedVertices": [],
+          "edgesWithWaypoints": [
+            "callback-pay",
+            "gateway-order",
+            "pay-channel",
+            "channel-callback",
+            "pay-mq"
+          ],
+          "geometryChanged": [
+            "callback-pay",
+            "gateway-order",
+            "pay-channel",
+            "channel-callback",
+            "pay-mq"
+          ],
+          "routingStyleChanged": [
+            "client-gateway",
+            "pay-risk",
+            "callback-pay",
+            "gateway-order",
+            "gateway-pay",
+            "order-db",
+            "pay-channel",
+            "channel-callback",
+            "pay-mq"
+          ],
+          "numberOfWaypoints": 12,
+          "width": 1615,
+          "height": 650,
+          "pngBytes": 156066,
+          "pngSha256": "b491711f0f8b9dc8046d730f941513d9d68a2ee803eb38d407a10ee776c64217",
+          "renderedCrossings": [
+            {
+              "edge": "pay-channel",
+              "obstacle": "risk",
+              "path": "M 520 220.5 L 595 220.5 L 595 180 L 930 180 L 930 220.5 L 1009.76 220.5",
+              "rectangle": {
+                "x": 670,
+                "y": 196,
+                "width": 170,
+                "height": 70
+              },
+              "intersects": false
+            },
+            {
+              "edge": "pay-mq",
+              "obstacle": "callback",
+              "path": "M 404.4 266 L 404.4 304 L 937 304 L 937 377 L 1009.76 377",
+              "rectangle": {
+                "x": 670,
+                "y": 342,
+                "width": 170,
+                "height": 70
+              },
+              "intersects": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  "elkPinProbe": {
+    "config": [
+      {
+        "layout": "elkLayered",
+        "config": {
+          "elk.direction": "RIGHT",
+          "respectFixedPosition": true
+        }
+      }
+    ],
+    "style": "movable=0",
+    "before": [
+      450,
+      220
+    ],
+    "after": [
+      222,
+      12
+    ],
+    "moved": true
+  }
+}

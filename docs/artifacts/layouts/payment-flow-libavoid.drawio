@@ -1,0 +1,92 @@
+<mxfile host="Electron">
+  <diagram id="page-1" name="支付请求与超时重试">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="request" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FF;strokeColor=#1E4EA8;fontColor=#15356C;fontSize=16;" value="收到支付请求" vertex="1">
+          <mxGeometry height="68" width="150" x="56" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="validate" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#526579;fontColor=#172B40;fontSize=16;" value="校验订单状态&lt;br&gt;及支付幂等键" vertex="1">
+          <mxGeometry height="68" width="160" x="265" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="existing" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#526579;fontColor=#172B40;fontSize=16;" value="已有支付结果？" vertex="1">
+          <mxGeometry height="112" width="170" x="488" y="198" as="geometry" />
+        </mxCell>
+        <mxCell id="charge" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EAF2FF;strokeColor=#1E4EA8;fontColor=#15356C;fontSize=16;" value="用同一幂等键&lt;br&gt;向渠道提交扣款" vertex="1">
+          <mxGeometry height="68" width="175" x="725" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="outcome" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#526579;fontColor=#172B40;fontSize=16;" value="渠道结果？" vertex="1">
+          <mxGeometry height="112" width="168" x="963" y="198" as="geometry" />
+        </mxCell>
+        <mxCell id="record" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E6F4EE;strokeColor=#237253;fontColor=#164533;fontSize=16;" value="记录支付结果&lt;br&gt;并更新订单状态" vertex="1">
+          <mxGeometry height="68" width="175" x="1205" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="reply" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FF;strokeColor=#1E4EA8;fontColor=#15356C;fontSize=16;" value="返回支付状态" vertex="1">
+          <mxGeometry height="68" width="150" x="1435" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="reuse" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#526579;fontColor=#172B40;fontSize=16;" value="复用已保存结果" vertex="1">
+          <mxGeometry height="60" width="175" x="1205" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="retry" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#975213;fontColor=#5C300B;fontSize=16;" value="还可重试？" vertex="1">
+          <mxGeometry height="112" width="168" x="963" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="review" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#975213;fontColor=#5C300B;fontSize=16;" value="标记处理中&lt;br&gt;交由对账任务确认" vertex="1">
+          <mxGeometry height="68" width="175" x="1205" y="412" as="geometry" />
+        </mxCell>
+        <mxCell id="request-validate" edge="1" parent="1" source="request" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;curved=0;" target="validate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="validate-existing" edge="1" parent="1" source="validate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;curved=0;" target="existing">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="existing-charge" edge="1" parent="1" source="existing" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;curved=0;" target="charge" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="charge-outcome" edge="1" parent="1" source="charge" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;curved=0;" target="outcome">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="outcome-record" edge="1" parent="1" source="outcome" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;curved=0;" target="record" value="结果明确">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="record-reply" edge="1" parent="1" source="record" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;curved=0;" target="reply">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="existing-reuse" edge="1" parent="1" source="existing" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;strokeColor=#526579;exitX=0.5;exitY=0;entryX=0;entryY=0.5;curved=0;" target="reuse" value="是">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="573" y="86" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="reuse-reply" edge="1" parent="1" source="reuse" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;strokeColor=#526579;exitX=1;exitY=0.5;entryX=0.5;entryY=0;curved=0;" target="reply">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1510" y="86" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="outcome-retry" edge="1" parent="1" source="outcome" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;strokeColor=#975213;curved=0;" target="retry" value="超时或未知">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="retry-charge" edge="1" parent="1" source="retry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;dashed=1;strokeColor=#975213;exitX=0;exitY=0.5;entryX=0.5;entryY=1;curved=0;" target="charge" value="是 · 退避后重试">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="813" y="446" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="retry-review" edge="1" parent="1" source="retry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;strokeColor=#975213;curved=0;" target="review" value="否">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="review-reply" edge="1" parent="1" source="review" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;;strokeColor=#975213;exitX=1;exitY=0.5;entryX=0.5;entryY=1;curved=0;" target="reply">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1510" y="446" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

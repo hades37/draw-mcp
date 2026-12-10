@@ -1,0 +1,39 @@
+{
+  "name": "drawio-mcp-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "draw.io 的 MCP 与 CLI 桥：JSON 规格生成图、PNG/SVG/PDF 导出、CDP 实时控制编辑器（零依赖）",
+  "type": "module",
+  "license": "MIT",
+  "author": "wangcangxing",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hades37/draw-mcp.git"
+  },
+  "keywords": [
+    "drawio",
+    "mcp",
+    "diagram",
+    "cli",
+    "cdp",
+    "automation"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "drawio-mcp-bridge": "src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/bridge.test.mjs test/spec.test.mjs test/label-avoidance.test.mjs test/edge-avoidance.test.mjs",
+    "test:live": "node test/live.mjs",
+    "test:planning": "node test/planning-live.mjs",
+    "test:local-edit": "node test/local-edit-live.mjs",
+    "test:label-avoidance": "node test/label-avoidance-live.mjs",
+    "test:edge-edit": "node test/edge-edit-live.mjs",
+    "test:export": "node test/smoke.mjs",
+    "mcp": "node src/cli.mjs mcp",
+    "gen": "node src/cli.mjs gen --spec examples/architecture.json --out out/architecture.drawio",
+    "export:png": "node src/cli.mjs export --input out/architecture.drawio --format png --scale 2"
+  }
+}

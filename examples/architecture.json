@@ -1,0 +1,25 @@
+{
+  "title": "支付链路",
+  "page": { "name": "Payment Flow", "width": 1200, "height": 720 },
+  "defaults": { "fill": "#dae8fc", "stroke": "#6c8ebf", "fontSize": 13 },
+  "layout": { "mode": "flow", "gapX": 90, "gapY": 70, "margin": 50 },
+  "nodes": [
+    { "id": "client", "label": "客户端 / H5", "shape": "rounded" },
+    { "id": "gateway", "label": "API 网关", "shape": "hexagon", "fill": "#ffe6cc", "stroke": "#d79b00" },
+    { "id": "order", "label": "订单服务", "shape": "rect" },
+    { "id": "pay", "label": "支付服务", "shape": "rect" },
+    { "id": "risk", "label": "风控引擎", "shape": "process" },
+    { "id": "db", "label": "MySQL", "shape": "database", "fill": "#d5e8d4", "stroke": "#82b366" },
+    { "id": "mq", "label": "Kafka", "shape": "queue", "fill": "#d5e8d4", "stroke": "#82b366" },
+    { "id": "callback", "label": "支付回调", "shape": "note", "fill": "#fff2cc", "stroke": "#d6b656" }
+  ],
+  "edges": [
+    { "from": "client", "to": "gateway", "label": "HTTPS" },
+    { "from": "gateway", "to": "order", "label": "下单" },
+    { "from": "gateway", "to": "pay", "label": "发起支付" },
+    { "from": "pay", "to": "risk", "label": "风控校验" },
+    { "from": "order", "to": "db", "label": "写入" },
+    { "from": "pay", "to": "mq", "label": "支付事件", "dashed": true },
+    { "from": "callback", "to": "pay", "label": "异步通知", "dashed": true }
+  ]
+}

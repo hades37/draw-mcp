@@ -1,0 +1,37 @@
+{
+  "title": "支付请求与超时重试",
+  "page": { "name": "支付请求与超时重试", "width": 1630, "height": 580 },
+  "defaults": {
+    "fill": "#F1F5F9",
+    "stroke": "#526579",
+    "fontColor": "#172B40",
+    "fontSize": 16,
+    "edgeStyle": "edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#234778;strokeWidth=2;fontColor=#172B40;fontSize=13;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;"
+  },
+  "nodes": [
+    { "id": "request", "label": "收到支付请求", "shape": "rounded", "x": 56, "y": 220, "w": 150, "h": 68, "fill": "#EAF2FF", "stroke": "#1E4EA8", "fontColor": "#15356C" },
+    { "id": "validate", "label": "校验订单状态\n及支付幂等键", "shape": "rect", "x": 265, "y": 220, "w": 160, "h": 68 },
+    { "id": "existing", "label": "已有支付结果？", "shape": "diamond", "x": 488, "y": 198, "w": 170, "h": 112 },
+    { "id": "charge", "label": "用同一幂等键\n向渠道提交扣款", "shape": "rect", "x": 725, "y": 220, "w": 175, "h": 68, "fill": "#EAF2FF", "stroke": "#1E4EA8", "fontColor": "#15356C" },
+    { "id": "outcome", "label": "渠道结果？", "shape": "diamond", "x": 963, "y": 198, "w": 168, "h": 112 },
+    { "id": "record", "label": "记录支付结果\n并更新订单状态", "shape": "rect", "x": 1205, "y": 220, "w": 175, "h": 68, "fill": "#E6F4EE", "stroke": "#237253", "fontColor": "#164533" },
+    { "id": "reply", "label": "返回支付状态", "shape": "rounded", "x": 1435, "y": 220, "w": 150, "h": 68, "fill": "#EAF2FF", "stroke": "#1E4EA8", "fontColor": "#15356C" },
+    { "id": "reuse", "label": "复用已保存结果", "shape": "rect", "x": 1205, "y": 56, "w": 175, "h": 60 },
+    { "id": "retry", "label": "还可重试？", "shape": "diamond", "x": 963, "y": 390, "w": 168, "h": 112, "fill": "#FFF3E0", "stroke": "#975213", "fontColor": "#5C300B" },
+    { "id": "review", "label": "标记处理中\n交由对账任务确认", "shape": "rect", "x": 1205, "y": 412, "w": 175, "h": 68, "fill": "#FFF3E0", "stroke": "#975213", "fontColor": "#5C300B" }
+  ],
+  "edges": [
+    { "id": "request-validate", "from": "request", "to": "validate" },
+    { "id": "validate-existing", "from": "validate", "to": "existing" },
+    { "id": "existing-charge", "from": "existing", "to": "charge", "label": "否" },
+    { "id": "charge-outcome", "from": "charge", "to": "outcome" },
+    { "id": "outcome-record", "from": "outcome", "to": "record", "label": "结果明确" },
+    { "id": "record-reply", "from": "record", "to": "reply" },
+    { "id": "existing-reuse", "from": "existing", "to": "reuse", "label": "是", "stroke": "#526579", "styleExtra": "exitX=0.5;exitY=0;entryX=0;entryY=0.5;" },
+    { "id": "reuse-reply", "from": "reuse", "to": "reply", "stroke": "#526579", "styleExtra": "exitX=1;exitY=0.5;entryX=0.5;entryY=0;" },
+    { "id": "outcome-retry", "from": "outcome", "to": "retry", "label": "超时或未知", "stroke": "#975213" },
+    { "id": "retry-charge", "from": "retry", "to": "charge", "label": "是 · 退避后重试", "dashed": true, "stroke": "#975213", "styleExtra": "exitX=0;exitY=0.5;entryX=0.5;entryY=1;" },
+    { "id": "retry-review", "from": "retry", "to": "review", "label": "否", "stroke": "#975213" },
+    { "id": "review-reply", "from": "review", "to": "reply", "stroke": "#975213", "styleExtra": "exitX=1;exitY=0.5;entryX=0.5;entryY=1;" }
+  ]
+}
